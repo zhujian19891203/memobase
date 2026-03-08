@@ -1,0 +1,57 @@
+# Storage and Performance
+persistent_chat_blobs: false
+buffer_flush_interval: 600
+max_chat_blob_buffer_token_size: 1024
+max_profile_subtopics: 20
+max_pre_profile_token_size: 128
+cache_user_profiles_ttl: 1200
+
+# Timezone
+use_timezone: "Asia/Shanghai"
+
+# LLM Configuration
+language: "zh"
+llm_style: "openai"
+llm_base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+llm_api_key: "sk-7021895cc99f40e6b8738871c94f37ce"
+best_llm_model: "qwen3.5-flash"
+
+# Embedding Configuration
+enable_event_embedding: true
+embedding_provider: "openai"
+embedding_api_key: "sk-7021895cc99f40e6b8738871c94f37ce"
+embedding_base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+embedding_dim: 1024
+embedding_model: "text-embedding-v4"
+embedding_max_token_size: 8192
+
+# Profile Configuration
+additional_user_profiles:
+  - topic: "医学体征"
+    description: "用户精细化的生理指标监控"
+    sub_topics:
+      - "当前体重(kg)"
+      - "身高(cm)"
+      - "腰围(cm)"
+      - "体脂率"
+      - "血压"
+      - "血糖"
+      - "血脂"
+  - topic: "用药管理"
+    description: "记录减重药物或补剂的使用情况"
+    sub_topics:
+      - "药物名称(如司美格鲁肽)"
+      - "当前剂量"
+      - "给药日期"
+      - "副作用反馈(如恶心、便秘)"
+  - topic: "销冠转化信息"
+    description: "用于辅助销售转化的关键记忆"
+    sub_topics:
+      - "减重动力(如为了婚纱照、为了健康)"
+      - "消费偏好"
+      - "已购补剂(如蛋白粉、益生菌)"
+profile_strict_mode: false
+profile_validate_mode: true
+
+# Summary Configuration
+minimum_chats_token_size_for_event_summary: 128
